@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trading Simulator</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>📈 Trading Simulator (Paper Trading)</h1>
+  </header>
+
+  <section class="panel auth-panel">
+    <h2>Authentication</h2>
+    <input id="email" placeholder="Email" />
+    <input id="fullName" placeholder="Full Name (Signup only)" />
+    <input id="password" type="password" placeholder="Password" />
+    <button onclick="signup()">Signup</button>
+    <button onclick="login()">Login</button>
+    <p id="authStatus"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Live Price Dashboard</h2>
+    <div id="tickerGrid" class="ticker-grid"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Candlestick Chart + MA Signals</h2>
+    <div class="controls">
+      <select id="symbolSelect"></select>
+      <select id="intervalSelect">
+        <option value="1m">1m</option>
+        <option value="5m">5m</option>
+        <option value="1d">1d</option>
+      </select>
+      <button onclick="loadChart()">Load Chart</button>
+    </div>
+    <div id="chart" style="height: 420px"></div>
+  </section>
+
+  <section class="panel trade-panel">
+    <h2>Trading Panel</h2>
+    <input id="tradeQty" type="number" step="0.0001" placeholder="Quantity" />
+    <button onclick="buyAsset()">Buy</button>
+    <button onclick="sellAsset()">Sell</button>
+    <p id="tradeStatus"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Wallet & Portfolio</h2>
+    <button onclick="loadWallet()">Refresh Wallet</button>
+    <pre id="walletData"></pre>
+  </section>
+
+  <section class="panel">
+    <h2>Trade History</h2>
+    <button onclick="loadHistory()">Refresh History</button>
+    <table>
+      <thead>
+        <tr><th>Time</th><th>Symbol</th><th>Side</th><th>Qty</th><th>Price</th><th>Notional</th></tr>
+      </thead>
+      <tbody id="historyBody"></tbody>
+    </table>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
